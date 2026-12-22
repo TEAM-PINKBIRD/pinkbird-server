@@ -1,5 +1,5 @@
 ---
-name: 오류
+name: 버그 제보
 about: 발생한 버그를 보고합니다.
 title: "[Fix] "
 labels: fix

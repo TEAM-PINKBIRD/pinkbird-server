@@ -1,5 +1,5 @@
 ---
-name: 기능
+name: 기능 개발
 about: 새로운 기능을 제안하거나 구현합니다.
 title: "[Feat] "
 labels: feat
