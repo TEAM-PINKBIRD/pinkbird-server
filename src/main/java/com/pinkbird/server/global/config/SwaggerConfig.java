@@ -9,9 +9,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class SwaggerConfig {
 
-  /** Swagger UI가 사용하는 OpenAPI 문서를 생성한다. */
-  @Bean
-  public OpenAPI pinkbirdOpenAPI() {
-    return new OpenAPI().info(new Info().title("Pinkbird API").version("v1"));
-  }
+    /** Swagger UI가 사용하는 OpenAPI 문서를 생성한다. */
+    @Bean
+    public OpenAPI pinkbirdOpenAPI() {
+        return new OpenAPI().info(new Info().title("Pinkbird API").version("v1"));
+    }
 }

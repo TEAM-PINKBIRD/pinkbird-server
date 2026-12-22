@@ -18,18 +18,18 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class ApiErrorController implements ErrorController {
 
-  /** 오류 디스패치의 HTTP 상태에 대응하는 공통 코드를 반환한다. */
-  @RequestMapping("/error")
-  public ResponseEntity<ApiResponse<?>> handleError(HttpServletRequest request) {
-    Object rawStatus = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
-    GeneralErrorCode code = Arrays.stream(GeneralErrorCode.values())
-        .filter(value ->
-            rawStatus instanceof Integer status && value.getHttpStatus().value() == status)
-        .findFirst()
-        .orElse(GeneralErrorCode.INTERNAL_SERVER_ERROR);
+    /** 오류 디스패치의 HTTP 상태에 대응하는 공통 코드를 반환한다. */
+    @RequestMapping("/error")
+    public ResponseEntity<ApiResponse<?>> handleError(HttpServletRequest request) {
+        Object rawStatus = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
+        GeneralErrorCode code = Arrays.stream(GeneralErrorCode.values())
+                .filter(value -> rawStatus instanceof Integer status
+                        && value.getHttpStatus().value() == status)
+                .findFirst()
+                .orElse(GeneralErrorCode.INTERNAL_SERVER_ERROR);
 
-    return ResponseEntity.status(code.getHttpStatus())
-        .contentType(MediaType.APPLICATION_JSON)
-        .body(ApiResponse.onFailure(code, List.of(code.getMessage())));
-  }
+        return ResponseEntity.status(code.getHttpStatus())
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(ApiResponse.onFailure(code, List.of(code.getMessage())));
+    }
 }

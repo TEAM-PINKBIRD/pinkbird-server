@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 @Tag(name = "Health")
 public interface HealthApi {
 
-  /** 서버 상태 조회의 API 명세를 정의한다. */
-  @Operation(summary = "서버 상태 확인", description = "서버가 HTTP 요청을 처리할 수 있는지 확인합니다.")
-  ResponseEntity<ApiResponse<HealthResponse>> health();
+    /** 서버 상태 조회의 API 명세를 정의한다. */
+    @Operation(summary = "서버 상태 확인", description = "서버가 HTTP 요청을 처리할 수 있는지 확인합니다.")
+    ResponseEntity<ApiResponse<HealthResponse>> health();
 }

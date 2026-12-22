@@ -12,12 +12,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class HealthController implements HealthApi {
 
-  /** 애플리케이션의 HTTP 응답 가능 여부를 반환한다. */
-  @Override
-  @GetMapping("/api/health")
-  public ResponseEntity<ApiResponse<HealthResponse>> health() {
-    GeneralSuccessCode code = GeneralSuccessCode.OK;
-    return ResponseEntity.status(code.getHttpStatus())
-        .body(ApiResponse.onSuccess(code, new HealthResponse("UP")));
-  }
+    /** 애플리케이션의 HTTP 응답 가능 여부를 반환한다. */
+    @Override
+    @GetMapping("/api/health")
+    public ResponseEntity<ApiResponse<HealthResponse>> health() {
+        GeneralSuccessCode code = GeneralSuccessCode.OK;
+        return ResponseEntity.status(code.getHttpStatus()).body(ApiResponse.onSuccess(code, new HealthResponse("UP")));
+    }
 }

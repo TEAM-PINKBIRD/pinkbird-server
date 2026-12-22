@@ -9,7 +9,7 @@ import org.springframework.test.context.ActiveProfiles;
 @ActiveProfiles("test")
 class PinkbirdServerApplicationTests {
 
-  /** Spring 컨텍스트가 정상적으로 생성되는지 확인한다. */
-  @Test
-  void contextLoads() {}
+    /** Spring 컨텍스트가 정상적으로 생성되는지 확인한다. */
+    @Test
+    void contextLoads() {}
 }
