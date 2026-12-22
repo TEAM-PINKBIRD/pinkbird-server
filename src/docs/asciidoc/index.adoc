@@ -1,0 +1,9 @@
+= Pinkbird API
+:toc: left
+:sectanchors:
+
+== 서버 상태 확인
+
+include::{snippets}/health/http-request.adoc[]
+
+include::{snippets}/health/http-response.adoc[]

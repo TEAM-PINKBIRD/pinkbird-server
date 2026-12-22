@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/pinkbird}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
