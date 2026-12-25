@@ -98,3 +98,15 @@ git switch -c 'feat/#15'
 - 리뷰 의견에 수정 내용이나 유지한 이유를 답합니다. 추가 커밋으로 기존 승인이 자동 취소되지는 않지만 동작이 달라졌다면 변경 지점을 알려 주세요.
 - `dev`와 `main`은 [보호 규칙](https://github.com/TEAM-PINKBIRD/pinkbird-server/rules/30233958)에 따라 **팀원 1명 이상 승인과 `build-and-test` 통과**를 확인한 뒤 병합합니다. CodeRabbit의 의견은 보조 자료입니다.
 - 병합 후 원격 작업 브랜치는 자동 삭제됩니다. 다음 작업 전에 로컬 `dev`를 다시 동기화합니다.
+
+### CodeRabbit 리뷰를 수동으로 요청하려면
+
+무료 오픈소스 리뷰를 사용하는 공개 저장소는 [Star가 10개 미만이면 수동 요청이 필요합니다](https://kb.coderabbit.ai/articles/8856795235-how-do-i-activate-coderabbit-pro-for-my-open-source-project). 변경을 한 번에 검토할 수 있도록 관련 커밋을 올린 뒤 PR의 **Conversation** 탭에 아래 명령 중 하나를 새 댓글로 작성하세요.
+
+| 상황 | 댓글에 입력할 명령 |
+| --- | --- |
+| 첫 리뷰를 요청하거나 마지막 리뷰 이후 변경분을 검토할 때 | `@coderabbitai review` |
+| 기존 의견과 무관하게 PR 전체를 처음부터 다시 검토할 때 | `@coderabbitai full review` |
+| 리뷰 가능 횟수를 확인할 때 | `@coderabbitai reviews remaining?` |
+
+봇이 **Review limit reached**를 표시하면 [한도 안내](https://docs.coderabbit.ai/management/rate-limits)에 따라 사용량이 회복된 후 다시 요청하세요. 횟수 확인은 리뷰를 소모하지 않습니다. 봇 댓글의 **Run configuration**에서 적용한 설정 파일과 커밋을 확인하고, 실제 리뷰 결과가 올라왔는지도 확인하세요. 한도에 걸린 검사는 리뷰를 완료한 것으로 보지 않습니다.
