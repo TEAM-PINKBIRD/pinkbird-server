@@ -1,0 +1,3 @@
+server:
+  # Caddy가 전달하는 X-Forwarded-* 헤더로 원래 요청의 https 여부를 판단한다.
+  forward-headers-strategy: native

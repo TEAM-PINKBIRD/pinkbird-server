@@ -43,6 +43,10 @@ Windows에서는 `gradlew.bat`을 사용합니다. 운영 및 개발 서버는 `
 
 검증 실패 등에는 `isSuccess: false`, `code`, `message`, 필요한 경우 `errorDetail`(문자열 목록)이 포함됩니다. 성공 응답의 HTTP 상태는 `BaseSuccessCode.getHttpStatus()`를 사용하고, 예외는 `GeneralException`을 명시적인 오류 코드와 함께 던집니다. 인증·인가 필터의 401/403 처리기는 보안 설정 구현과 함께 연동합니다.
 
+## 배포
+
+`dev`에 병합되면 GitHub Actions가 EC2에 배포합니다. AWS 구성, 보안 그룹, 환경변수와 배포 방법은 [서버 설계문서](docs/infrastructure.md)를 참고합니다.
+
 ## 패키지 구성
 
 도메인별 DDD 기반 레이어드 구조를 사용합니다.
@@ -57,7 +61,7 @@ Windows에서는 `gradlew.bat`을 사용합니다. 운영 및 개발 서버는 `
 
 ## Git 컨벤션
 
-- 기본 브랜치 `dev`, 배포 브랜치 `main`
+- 기본 브랜치이자 배포 브랜치는 `dev`
 - 브랜치명 `타입/#이슈번호` (예: `feat/#5`)
 - 커밋 제목 `[Feat/#5] 회원가입 기능 추가`
 - 이슈와 PR 제목 `[Feat] 회원가입 기능 추가`
