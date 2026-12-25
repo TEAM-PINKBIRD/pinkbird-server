@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# 기본 브랜치 dev와 main을 검토한다. 서비스의 자동 리뷰 조건은 별도로 적용된다.
+language: ko-KR
+tone_instructions: >-
+  한국어로 간결하게 설명하세요. 실제로 문제가 생기는 입력이나 상황, 영향, 최소 수정안을 제시하세요.
+  확정된 결함과 개선 제안을 구분하고, 같은 원인의 지적은 한 번만 남기세요.
+
+reviews:
+  profile: chill
+  auto_approvals:
+    enabled: false
+  high_level_summary: true
+  high_level_summary_in_walkthrough: true
+  review_status: true
+  review_info: true
+  poem: false
+  in_progress_fortune: false
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+    base_branches:
+      - "^dev$"
+      - "^main$"
+  path_instructions:
+    - path: "src/main/java/**/*.java"
+      instructions: >-
+        변경된 동작에서 누락된 권한 검사, 민감 정보 노출, 시간 경계와 동시성 오류를 우선 확인하세요.
+        규칙은 도메인, 유스케이스와 트랜잭션은 application, 저장소 구현과 외부 호출은 infrastructure가
+        맡는지 살펴보세요. open-in-view가 꺼진 상태에서 지연 로딩이 발생하는지 확인하세요.
+        단순한 기능에 불필요한 계층을 요구하거나 Spotless가 처리하는 형식을 반복 지적하지 마세요.
+    - path: "src/main/java/**/presentation/**/*.java"
+      instructions: >-
+        요청 검증과 응답 DTO, Swagger 인터페이스가 실제 동작과 일치하는지 확인하세요.
+        성공 응답은 동일한 코드 객체로 HTTP 상태와 ApiResponse.onSuccess 본문을 만드는지,
+        새 비즈니스 예외가 의도한 상태와 코드로 매핑되는지 확인하세요.
+    - path: "src/main/java/com/pinkbird/server/global/apiPayload/**/*.java"
+      instructions: >-
+        isSuccess, code, message와 선택 필드 result, errorDetail의 직렬화 계약을 확인하세요.
+        원본 예외나 개인정보가 오류 상세로 노출되거나 예상한 4xx가 500으로 바뀌는 사례를 찾아보세요.
+    - path: "src/test/java/**/*.java"
+      instructions: >-
+        변경된 규칙의 성공, 실패, 경계 조건과 실패 시 부수 효과를 검증하는지 확인하세요.
+        MVC 테스트에서는 HTTP 상태와 JSON 코드, 선택 필드의 생략 여부를 함께 살펴보세요.
+        외부 서비스나 운영 DB 의존성, 실행 순서와 현재 시각에 따라 달라지는 테스트를 지적하세요.
+    - path: "src/main/resources/application*.yml"
+      instructions: >-
+        프로필별 설정이 잘못 상속되거나 자격 증명이 저장소에 들어가는지 확인하세요.
+        공유 DB에서 예기치 않은 스키마 변경을 유발할 수 있는 설정에 주의하세요.
+    - path: ".github/workflows/*.{yml,yaml}"
+      instructions: >-
+        브랜치 조건, 필수 검사 누락, 과도한 권한, 비밀값 노출과 신뢰할 수 없는 PR 입력 사용을 확인하세요.
+        배포 작업이 의도하지 않은 이벤트에서 실행될 가능성을 우선 보고하세요.
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "AGENTS.md"
