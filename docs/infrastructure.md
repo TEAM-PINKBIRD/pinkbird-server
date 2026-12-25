@@ -207,7 +207,7 @@ EC2에서는 `deploy/deploy.sh`가 새 컨테이너를 띄우고 최대 약 2분
 
 - **서버 접속:** EC2 콘솔 → 인스턴스 선택 → 연결 → Session Manager
 - **로그 확인:** `sudo docker logs --tail 200 -f pinkbird-app`
-- **배포 실패 원인 확인:** `sudo cat /opt/pinkbird/last-failure.log` (Actions 로그는 공개되므로 앱 로그는 서버에만 남깁니다)
+- **배포 실패 원인 확인:** 먼저 Actions 로그를 확인합니다. 앱이나 Caddy가 뜨지 않은 경우에는 `sudo cat /opt/pinkbird/last-failure.log`로 자세한 로그를 봅니다. (Actions 로그는 공개되므로 컨테이너 로그는 서버에만 남깁니다)
 - **로컬에서 DB 접속:** AWS CLI와 Session Manager 플러그인을 설치하고 아래 명령을 실행한 뒤 `localhost:13306`으로 접속합니다. AWS CLI 로그인은 `aws login`을 사용해 액세스 키 없이 진행합니다.
 
 ```bash
@@ -220,7 +220,7 @@ aws ssm start-session --region ap-northeast-2 --target <INSTANCE_ID> \
 
 ### 계정
 - [x] 팀 공용 이메일로 계정 생성, 루트 사용자 MFA 설정, 루트 액세스 키가 없는지 확인
-- [ ] 팀원별 IAM 사용자 생성 및 MFA 설정 (루트 계정과 비밀번호는 공유하지 않음)
+- [ ] 서버나 DB에 접속할 팀원의 IAM 사용자 생성 및 MFA 설정. `aws login`과 Session Manager를 쓸 수 있도록 `AdministratorAccess`가 연결된 `pinkbird-admin` 그룹에 추가 (루트 계정과 비밀번호는 공유하지 않음)
 - [ ] AWS Budgets로 월 예산 알림 설정
 - [ ] 무료 플랜의 크레딧 잔액과 만료일 확인. 무료 플랜은 크레딧 소진 또는 가입 6개월 후 종료되므로 서비스 유지 계획에 맞춰 유료 전환 여부 결정
 
